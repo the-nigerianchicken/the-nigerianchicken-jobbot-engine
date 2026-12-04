@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-request.json",
+  "title": "ResumeRequest",
+  "description": "A person asking for a resume tailored to one posting (POST /api/postings/{id}/resume), with what to change and his own picks when it's a redo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note"
+  ],
+  "properties": {
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "picks": {
+      "description": "His own picks for a new one, from the guided form; without them Claude picks.",
+      "anyOf": [
+        {
+          "$ref": "defs.json#/$defs/resume_picks"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}
