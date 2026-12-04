@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/posting-action.json",
+  "title": "PostingAction",
+  "description": "A tap on a posting: start applying, mark applied, not interested, back to New, show a filtered one anyway, or undo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action"],
+  "properties": {
+    "action": {
+      "enum": ["apply", "applied", "not_interested", "new", "undo", "show_anyway"]
+    },
+    "from": {
+      "description": "The list the posting is in as he sees it; for an undo, the list the decision being undone put it in. If it is somewhere else now, the tap is refused, so it never overwrites a later decision.",
+      "enum": ["new", "applying", "applied", "filtered", "not_interested"]
+    }
+  }
+}

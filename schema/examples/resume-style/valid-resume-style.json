@@ -1,0 +1,28 @@
+{
+  "font": "fira",
+  "size": 10,
+  "accent": "#7a1f1f",
+  "name": {
+    "size": "largest",
+    "align": "left",
+    "caps": false
+  },
+  "separator": "dot",
+  "headings": {
+    "caps": false,
+    "rule": false,
+    "size": "large"
+  },
+  "dates": "below",
+  "org": "italic",
+  "bullet": "square",
+  "indent": 1.8,
+  "spacing": 1.2,
+  "margins": 0.75,
+  "order": [
+    "experience",
+    "projects",
+    "education",
+    "skills"
+  ]
+}
