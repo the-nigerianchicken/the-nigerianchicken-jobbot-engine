@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-lines.json",
+  "title": "ResumeLines",
+  "description": "A person accepting or skipping lines of a change he asked for (POST /api/postings/{id}/resume/change/{change}), by their place in the change's list. An accepted line goes on the page as an edit; a skipped one is left off.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accept",
+    "skip"
+  ],
+  "properties": {
+    "accept": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 59
+      }
+    },
+    "skip": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 59
+      }
+    }
+  }
+}
