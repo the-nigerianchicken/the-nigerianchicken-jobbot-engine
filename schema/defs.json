@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/defs.json",
+  "title": "Shared definitions",
+  "description": "Pieces the record schemas share. Not a record itself.",
+  "$defs": {
+    "source_kind": {
+      "enum": [
+        "workday",
+        "greenhouse",
+        "ashby",
+        "lever",
+        "amazon",
+        "apple",
+        "google",
+        "microsoft",
+        "shopify",
+        "uber",
+        "netflix",
+        "github_list",
+        "jobbank",
+        "linkedin"
+      ]
+    },
+    "source_id": {
+      "description": "kind:org, the same key the old engine used for a board",
+      "type": "string",
+      "pattern": "^(workday|greenhouse|ashby|lever|amazon|apple|google|microsoft|shopify|uber|netflix|github_list|jobbank|linkedin):\\S{1,200}$"
+    },
+    "posting_id": {
+      "description": "The old engine's uid: the first 16 hex characters of sha1 over source:org:raw_id-or-url",
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "user_id": { "type": "string", "pattern": "^u_[a-z0-9]{1,32}$" },
+    "rule_id": { "type": "string", "pattern": "^r_[a-z0-9_]{1,40}$" },
+    "uuid": { "type": "string", "format": "uuid" },
+    "timestamp": {
+      "description": "RFC 3339 in UTC, with a Z suffix",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "nullable_timestamp": { "anyOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+    "month": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+    "company": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "count": { "type": "integer", "minimum": 0 },
+    "words": {
+      "description": "At least one word or phrase, matched as whole words",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "word_list": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "maxItems": 500
+    },
+    "rule_field": { "enum": ["title", "description", "company", "place"] },
+    "posting_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["posting_id", "company", "title"],
+      "properties": {
+        "posting_id": { "$ref": "#/$defs/posting_id" },
+        "company": { "$ref": "#/$defs/company" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
+    "posting_ref_with_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["posting_id", "company", "title", "rule_name"],
+      "properties": {
+        "posting_id": { "$ref": "#/$defs/posting_id" },
+        "company": { "$ref": "#/$defs/company" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "rule_name": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "resume_page": {
+      "title": "ResumePage",
+      "description": "A made resume as plain text, for showing and editing in the app: the header, then each section's entries, in the order the page sets them. Every part is the person's to change, add, remove or reorder; a part keeps the kit's own LaTeX while its text is as the kit made it. A fixed entry (education, an extra section) is one Claude's changes leave alone. An entry's detail is its organization or stack and its place where it was; a skills row is one bullet, its label before the first colon.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "contact",
+        "sections"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "contact": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "sections": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "title": "ResumePageSection",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "entries"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "entries": {
+                "type": "array",
+                "maxItems": 30,
+                "items": {
+                  "title": "ResumeEntry",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "title",
+                    "detail",
+                    "dates",
+                    "bullets",
+                    "fixed"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_:.-]{1,120}$"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "place": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "dates": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "bullets": {
+                      "type": "array",
+                      "maxItems": 30,
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2000
+                      }
+                    },
+                    "fixed": {
+                      "type": "boolean"
+                    },
+                    "why": {
+                      "description": "Why Claude picked this role or project for the posting, in a few words: shown to him beside it, never on the page.",
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "resume_line": {
+      "title": "ResumeLine",
+      "description": "One line of a change he asked for, as he reviews it before it goes on the page: the part it's in (its entry id) and that part's name, what's done to it, the line as it is now (for an added line, the line it follows, or empty when it goes first) and the line as it would be (empty when it's removed).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry", "title", "do", "old", "text"],
+      "properties": {
+        "entry": { "type": "string", "pattern": "^[A-Za-z0-9_:.-]{1,120}$" },
+        "title": { "type": "string", "maxLength": 300 },
+        "do": { "enum": ["replace", "remove", "add"] },
+        "old": { "type": "string", "maxLength": 2000 },
+        "text": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "resume_build": {
+      "title": "ResumeBuild",
+      "description": "How the engine set a made page, so an edited one is built the same way without asking Claude: the line spacing, whether end-of-line punctuation hangs into the margin, the extra sections, and which of a role's company names it shows.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rhythm",
+        "hang",
+        "extras",
+        "org"
+      ],
+      "properties": {
+        "rhythm": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3
+        },
+        "hang": {
+          "type": "boolean"
+        },
+        "extras": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "org": {
+          "type": "object",
+          "maxProperties": 30,
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "made": {
+          "description": "The kit's own parts (education, extra sections) as the page first showed them, by entry id: one he hasn't changed since is set from the kit as it is now.",
+          "type": "object",
+          "maxProperties": 30,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["section", "title", "detail", "dates", "bullets"],
+            "properties": {
+              "section": { "type": "string", "maxLength": 100 },
+              "title": { "type": "string", "maxLength": 300 },
+              "detail": { "type": "string", "maxLength": 500 },
+              "dates": { "type": "string", "maxLength": 100 },
+              "bullets": {
+                "type": "array",
+                "maxItems": 30,
+                "items": { "type": "string", "maxLength": 2000 }
+              }
+            }
+          }
+        },
+        "choices": {
+          "description": "Every role and project the kit had when the page was made, so a new one can be asked for with his own picks.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roles", "projects"],
+          "properties": {
+            "roles": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "title", "detail"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/kit_id" },
+                  "title": { "type": "string", "maxLength": 300 },
+                  "detail": { "type": "string", "maxLength": 300 }
+                }
+              }
+            },
+            "projects": {
+              "type": "array",
+              "maxItems": 60,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "title"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/kit_id" },
+                  "title": { "type": "string", "maxLength": 300 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kit_id": {
+      "description": "A role's or project's id in his kit's facts (profile.yaml).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "resume_picks": {
+      "title": "ResumePicks",
+      "description": "What he picked for a new resume: the roles that go on it (none picked: Claude picks), the project (null: Claude picks) and what to stress.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roles", "project", "stress"],
+      "properties": {
+        "roles": { "type": "array", "maxItems": 30, "items": { "$ref": "#/$defs/kit_id" } },
+        "project": { "anyOf": [{ "$ref": "#/$defs/kit_id" }, { "type": "null" }] },
+        "stress": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+        }
+      }
+    }
+  }
+}
