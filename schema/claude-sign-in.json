@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/claude-sign-in.json",
+  "title": "ClaudeSignIn",
+  "description": "Connecting Claude for resumes (PUT /api/claude): the long-lived token `claude setup-token` prints (the owner's alone, for his own subscription) or an API key from the Claude Console (anyone's own, billed to them). It's kept sealed in the app and goes to the engine only with that person's own resumes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "pattern": "^sk-ant-(oat01|api03)-[A-Za-z0-9_-]{20,500}$"
+    }
+  }
+}

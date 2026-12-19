@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/account-set.json",
+  "title": "AccountSet",
+  "description": "The signed-in account's email and password (PUT /api/account). An account that already has a password must give it as current_password.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["email", "password"],
+  "properties": {
+    "email": { "$ref": "defs.json#/$defs/email" },
+    "password": { "$ref": "defs.json#/$defs/new_password" },
+    "current_password": { "type": "string", "minLength": 1, "maxLength": 200 }
+  }
+}

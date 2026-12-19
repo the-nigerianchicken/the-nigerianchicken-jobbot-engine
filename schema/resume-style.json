@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-style.json",
+  "title": "ResumeStyle",
+  "description": "How a person's resumes look, as they set it in the resume editor's Style panel (GET and PUT /api/resume-kit/style): one look for all their resumes. The engine sets it over the kit's class as a package beside the page, so every choice is one the page's text survives as a tracking system reads it. A person who has set none has their kit's class as it is; the app starts the panel from the kit's own look.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "font",
+    "size",
+    "accent",
+    "name",
+    "separator",
+    "headings",
+    "dates",
+    "org",
+    "bullet",
+    "indent",
+    "spacing",
+    "margins",
+    "order"
+  ],
+  "properties": {
+    "font": {
+      "enum": [
+        "latin-modern",
+        "charter",
+        "pagella",
+        "garamond",
+        "libertinus",
+        "schola",
+        "heros",
+        "fira",
+        "plex",
+        "lato"
+      ]
+    },
+    "size": {
+      "description": "The body text's size in points; every other size scales with it.",
+      "type": "number",
+      "minimum": 9.5,
+      "maximum": 11.5
+    },
+    "accent": {
+      "description": "The colour of the name, the headings and the bullets.",
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "align", "caps"],
+      "properties": {
+        "size": { "enum": ["large", "larger", "largest"] },
+        "align": { "description": "The name and the contact line.", "enum": ["center", "left"] },
+        "caps": { "type": "boolean" }
+      }
+    },
+    "separator": {
+      "description": "Between the contact line's items.",
+      "enum": ["bar", "dot", "bullet"]
+    },
+    "headings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caps", "rule", "size"],
+      "properties": {
+        "caps": { "type": "boolean" },
+        "rule": { "description": "A hairline under each heading.", "type": "boolean" },
+        "size": { "enum": ["normal", "large"] }
+      }
+    },
+    "dates": {
+      "description": "An entry's dates at the right of its title, or under it with the organization beside the title.",
+      "enum": ["right", "below"]
+    },
+    "org": { "enum": ["plain", "italic"] },
+    "bullet": { "enum": ["round", "dash", "square"] },
+    "indent": {
+      "description": "How far bullets sit in, in ems.",
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 2
+    },
+    "spacing": {
+      "description": "Every gap on the page, from tight to airy, before the engine's own fitting.",
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.3
+    },
+    "margins": {
+      "description": "Each margin, in inches.",
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.75
+    },
+    "order": {
+      "description": "The kit's sections, top to bottom; the kit's extra sections go just before Skills.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "enum": ["education", "experience", "projects", "skills"] }
+    }
+  }
+}
