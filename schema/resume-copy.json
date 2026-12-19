@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-copy.json",
+  "title": "ResumeCopy",
+  "description": "A person using a resume he made for another job on this posting (POST /api/postings/{id}/resume/copy): the one made on the posting `from`, or with none, the newest he made.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "from": { "$ref": "defs.json#/$defs/posting_id" }
+  }
+}

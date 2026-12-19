@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/account-link.json",
+  "title": "AccountLink",
+  "description": "An invite or password-reset link's token, read from the link: alone to see what it's for, with a name and password to join, or with a password to reset.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["token"],
+  "properties": {
+    "token": { "$ref": "defs.json#/$defs/link_token" },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "[^ ]"
+    },
+    "password": { "$ref": "defs.json#/$defs/new_password" }
+  }
+}

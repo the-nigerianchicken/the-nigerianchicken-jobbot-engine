@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/application-edit.json",
+  "title": "ApplicationEdit",
+  "description": "A change to one of his applications (PUT /api/applications/{id}): its status, his notes on it, or both. A status back to the one before his last step takes that step out of its history.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "status": {
+      "enum": [
+        "applied",
+        "oa",
+        "interview",
+        "offer",
+        "accepted",
+        "rejected",
+        "no_response"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "undo": {
+      "description": "The status is an Undo of the last one he set. It's kept as any status is: one back to the status before his last step takes that step out, so a mis-tap put right leaves no trace.",
+      "type": "boolean"
+    }
+  }
+}

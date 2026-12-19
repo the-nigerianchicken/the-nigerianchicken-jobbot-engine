@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/application-add.json",
+  "title": "ApplicationAdd",
+  "description": "An application he adds by hand (POST /api/applications), to a job jobbot didn't find or he applied to elsewhere: the job as he gives it, when he applied, where it stands and his notes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["company", "title", "applied_at"],
+  "properties": {
+    "posting_id": {
+      "description": "The posting jobbot saved at the link he pasted, when there is one: it goes into Applied, as I applied would put it, with his day, status and notes.",
+      "$ref": "defs.json#/$defs/posting_id"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "\\S"
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "url": {
+      "description": "The job's page, when he has it.",
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^$|^https?://\\S+$"
+    },
+    "applied_at": {
+      "$ref": "defs.json#/$defs/timestamp"
+    },
+    "status": {
+      "description": "Where it stands. Left out: applied.",
+      "enum": [
+        "applied",
+        "oa",
+        "interview",
+        "offer",
+        "accepted",
+        "rejected",
+        "no_response"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 20000
+    }
+  }
+}
