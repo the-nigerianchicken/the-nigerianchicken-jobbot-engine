@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/fill-answer.json",
+  "title": "FillAnswer",
+  "description": "What the engine read from a person's resume (POST /engine/fills/:id): the entries for Your profile, or why it couldn't.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "error", "found"],
+  "properties": {
+    "status": {
+      "enum": ["done", "failed"]
+    },
+    "error": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "found": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/found"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "found": {
+      "title": "FillFound",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experience",
+        "projects",
+        "skills",
+        "publications",
+        "awards",
+        "certifications",
+        "activities",
+        "languages",
+        "interests"
+      ],
+      "properties": {
+        "experience": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/experience"
+          },
+          "maxItems": 50
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/project"
+          },
+          "maxItems": 50
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/skill_group"
+          },
+          "maxItems": 20
+        },
+        "publications": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/publication"
+          },
+          "maxItems": 50
+        },
+        "awards": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/award"
+          },
+          "maxItems": 50
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/certification"
+          },
+          "maxItems": 50
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/activity"
+          },
+          "maxItems": 50
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "$ref": "profile.json#/$defs/language"
+          },
+          "maxItems": 20
+        },
+        "interests": {
+          "$ref": "profile.json#/$defs/short_list"
+        }
+      }
+    }
+  }
+}

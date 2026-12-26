@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/setup.json",
+  "title": "Setup",
+  "description": "What first-run setup starts reading: the GitHub lists when they fit what the person wants, and the companies they follow, with the boards jobbot knows for them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lists", "follows"],
+  "properties": {
+    "lists": { "type": "boolean" },
+    "follows": {
+      "type": "array",
+      "items": { "$ref": "defs.json#/$defs/company" },
+      "maxItems": 50,
+      "uniqueItems": true
+    }
+  }
+}

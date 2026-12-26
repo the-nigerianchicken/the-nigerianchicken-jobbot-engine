@@ -1,0 +1,18 @@
+{
+  "user_id": "u_owner",
+  "add": [
+    {
+      "source_id": "greenhouse:example-robotics",
+      "matches": 6
+    }
+  ],
+  "matched": [
+    {
+      "source_id": "lever:initech",
+      "matches": 2
+    }
+  ],
+  "drop": [
+    "ashby:hooli"
+  ]
+}

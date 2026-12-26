@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "file_name": null,
+  "pdf": null,
+  "notes": null,
+  "error": null,
+  "answer": "Put the pipeline work first.",
+  "lines": [
+    {
+      "entry": "exp:big",
+      "title": "Engineer Intern",
+      "do": "replace",
+      "old": "Ran the team's builds",
+      "text": "Built **Python** pipelines"
+    },
+    {
+      "entry": "exp:big",
+      "title": "Engineer Intern",
+      "do": "add",
+      "old": "",
+      "text": "Led the **data** move"
+    },
+    {
+      "entry": "skills",
+      "title": "Skills",
+      "do": "remove",
+      "old": "Tools: Excel",
+      "text": ""
+    }
+  ]
+}

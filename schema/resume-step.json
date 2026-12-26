@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-step.json",
+  "title": "ResumeStep",
+  "description": "The step a new resume is on, sent by the engine as it moves to it, so the page says where it is: reading the job, picking experience, writing, fitting the page, checking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["step"],
+  "properties": {
+    "step": { "enum": ["reading", "picking", "writing", "fitting", "checking"] }
+  }
+}
