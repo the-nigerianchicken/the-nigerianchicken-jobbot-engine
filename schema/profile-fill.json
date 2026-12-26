@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/profile-fill.json",
+  "title": "ProfileFill",
+  "description": "A person's own resume, to fill Your profile from (POST /api/profile/fill). The app read the PDF on their device: who they are and their schools as code read them, the rest as text for their AI, and what to hold back from it. The PDF itself never leaves the device.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "education", "held", "text"],
+  "properties": {
+    "about": {
+      "$ref": "profile.json#/$defs/about"
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "profile.json#/$defs/education"
+      },
+      "maxItems": 20
+    },
+    "held": {
+      "$ref": "defs.json#/$defs/fill_held"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 40000
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/claude-sign-in.json",
+  "title": "ClaudeSignIn",
+  "description": "Connecting an AI for resumes (PUT /api/claude, Settings → AI): the long-lived token `claude setup-token` prints (the owner's alone, for his own Claude subscription), or an API key for Anthropic, an OpenAI-compatible provider at its base URL, or Gemini (anyone's own, billed to them). Without a kind, a key starting sk-ant- says which. It's kept sealed in the app and goes to the engine only with that person's own resumes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "subscription",
+        "anthropic",
+        "openai",
+        "gemini"
+      ]
+    },
+    "token": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{8,500}$"
+    },
+    "base_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]{3,300}$"
+    }
+  }
+}

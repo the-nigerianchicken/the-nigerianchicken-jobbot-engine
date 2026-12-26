@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-job.json",
+  "title": "ResumeJob",
+  "description": "The answer to the engine asking for a resume to make (GET /engine/resumes/next): the oldest queued one, or none. The kit is the person's own files (their facts, rules, LaTeX class, checker and page limits), kept only in the app. An edited page comes with page and build: the engine sets it as it is, without asking Claude. A message to the resume helper comes with ask, the conversation so far (talk) and the page as it is now with how it was set: the engine asks Claude for a reply and only the lines it changes. With no resume, stay says someone has a resume open, so the workflow keeps looking rather than stop.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resume"
+  ],
+  "properties": {
+    "resume": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/resume"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stay": {
+      "description": "Whether someone has had a resume open in the last few minutes, so a message may come soon.",
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "resume": {
+      "title": "ResumeWork",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "note",
+        "posting",
+        "kit"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "defs.json#/$defs/uuid"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "posting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "company",
+            "title",
+            "location",
+            "url",
+            "description"
+          ],
+          "properties": {
+            "company": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "ai": {
+          "description": "The AI this resume runs on, as connected in Settings → AI: the owner's Claude subscription (run through Claude Code) for his own resumes, or the account's own API key for Anthropic, an OpenAI-compatible provider (at its base URL) or Gemini, with the model and effort picked there. Without it the engine uses whatever Claude Code is signed in to where it runs.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "subscription",
+                "anthropic",
+                "openai",
+                "gemini"
+              ]
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{8,500}$"
+            },
+            "base_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]{3,300}$"
+            },
+            "model": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_./:@-]{1,200}$"
+            },
+            "effort": {
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          }
+        },
+        "kit": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "page": {
+          "anyOf": [
+            {
+              "$ref": "defs.json#/$defs/resume_page"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "build": {
+          "anyOf": [
+            {
+              "$ref": "defs.json#/$defs/resume_build"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "description": "The person's look for their resumes, when they have set one; without it the kit's class sets the page as it is.",
+          "anyOf": [
+            {
+              "$ref": "resume-style.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ask": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "picks": {
+          "description": "What he picked for a new one: the roles and project it has, and what to stress.",
+          "anyOf": [
+            {
+              "$ref": "defs.json#/$defs/resume_picks"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "talk": {
+          "description": "The helper's conversation on this resume before this message, oldest first: what the person said and what the helper answered.",
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ask",
+              "answer"
+            ],
+            "properties": {
+              "ask": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "answer": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
