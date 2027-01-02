@@ -1,0 +1,28 @@
+{
+  "font": "latin-modern",
+  "size": 11,
+  "accent": "navy",
+  "name": {
+    "size": "larger",
+    "align": "center",
+    "caps": true
+  },
+  "separator": "bar",
+  "headings": {
+    "caps": true,
+    "rule": true,
+    "size": "normal"
+  },
+  "dates": "right",
+  "org": "plain",
+  "bullet": "round",
+  "indent": 1.35,
+  "spacing": 1,
+  "margins": 0.4,
+  "order": [
+    "education",
+    "experience",
+    "projects",
+    "skills"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "done",
+  "error": null,
+  "found": {
+    "experience": [
+      {
+        "id": "f_1",
+        "title": "Developer Intern",
+        "organization": "Example Labs",
+        "kind": "internship",
+        "location": "",
+        "start": "2025-05",
+        "end": "2025-08",
+        "current": false,
+        "points": ["Built a tool in Python"],
+        "tools": ["Python"],
+        "notes": ""
+      }
+    ],
+    "projects": [],
+    "skills": [],
+    "publications": [],
+    "awards": [],
+    "certifications": [],
+    "activities": [],
+    "languages": [],
+    "interests": []
+  }
+}

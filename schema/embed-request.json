@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/embed-request.json",
+  "title": "EmbedRequest",
+  "description": "Texts the engine asks the app to turn into meaning vectors (Workers AI, Qwen3), for Best match: a posting's title, company, place and the part of its description about the role, or what a person is looking for, asked as a search.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["texts"],
+  "properties": {
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+    }
+  }
+}

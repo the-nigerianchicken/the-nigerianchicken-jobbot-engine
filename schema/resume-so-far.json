@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/resume-so-far.json",
+  "title": "ResumeSoFar",
+  "description": "The resume helper's reply as far as Claude has written it, sent by the engine about once a second while Claude writes, so the page shows it growing. The whole reply and its lines come after, as a resume-answer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer"],
+  "properties": {
+    "answer": { "type": "string", "minLength": 1, "maxLength": 1000 }
+  }
+}

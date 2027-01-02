@@ -1,0 +1,164 @@
+{
+  "$id": "https://jobbot.invalid/schema/data/other-work.json",
+  "title": "Other work",
+  "description": "Titles that have a word of a role (rules.json, `roles`) and are about other work. `roles_not_in` are the `words` a role isn't meant by when the title also has one of the `with` words (any title, when there are none) and none of the `unless` words: a Data Center Technician isn't a data job, and a Mobile Mortgage Specialist isn't a software job but a Mobile Engineer is. A title that leaves doubt is shown, so a word with more than one meaning needs a `with` word that settles it. `other_jobs` names jobs that aren't of its `roles` whatever else the title says (an Account Executive for AI startups), unless it has one of its `unless` words. Neither touches the titles a person picked or their own words. Read only by the engine (jobbot_engine/rules/judge.py), and kept out of rules.json because the page loads that one.",
+  "roles_not_in": {
+    "Software": [
+      {
+        "words": [
+          "mobile"
+        ],
+        "with": [
+          "mortgage", "mechanic", "mechanics", "technician", "technicians", "construction", "vehicle",
+          "vehicles", "automotive", "auto", "trailer", "tire", "diesel", "lube", "equipment", "crane",
+          "welder", "driver", "patrol", "phlebotomist", "phlebotomists", "phlebotomy", "mammography",
+          "infirmary", "nurse", "logistics", "banking advisor", "financial services representative",
+          "insurance advisor", "mobile home", "mobile homes", "mobile, al", "alabama"
+        ],
+        "unless": [
+          "product", "products", "design", "designer", "digital", "engineer", "engineers", "engineering",
+          "developer", "developers", "development", "développeur", "développeuse", "développement",
+          "software", "app", "apps", "application", "applications", "platform", "platforms", "computing",
+          "sdk", "ios", "android", "ui", "ux", "qa", "test", "tester", "testing", "architect",
+          "programmer", "game", "games", "robot", "robots", "robotics", "manipulation", "intern",
+          "interns", "internship", "co-op", "co op", "coop", "student", "students", "stage", "stagiaire",
+          "new grad", "new graduate", "programmeur", "programmeuse", "technical lead", "tech lead",
+          "kotlin", "swift", "flutter", "release", "device", "devices", "internships", "étudiant",
+          "étudiante", "graduate", "early career"
+        ]
+      },
+      {
+        "words": [
+          "technologist"
+        ],
+        "with": [
+          "medical", "med lab", "lab technologist", "lab technician", "laboratory", "laboratoire",
+          "clinical", "hospital", "ct technologist", "tomography", "mri", "mct", "ir technologist",
+          "radiolog*", "radiation", "x-ray", "nuclear", "mammography", "ultrasound", "sonograph*", "echo",
+          "echocardiography", "cardi*", "vascular", "surgical", "surgery", "special procedures", "eeg",
+          "neurodiagnostic", "sleep", "hematology", "microbiology", "virology", "cytogenetic*",
+          "molecular", "immunolog*", "immunochem*", "serology", "chemistry", "toxicology", "histology",
+          "oncology", "pathology", "blood bank", "veterinary", "food", "sensory", "formulation",
+          "asphalt", "metals", "prn", "per diem"
+        ],
+        "unless": [
+          "it", "ai", "agentic", "software", "cloud", "digital", "creative", "design", "marketing",
+          "cybersecurity", "quantitative", "informatics", "engineer", "engineers", "product", "intern",
+          "interns", "internship", "co-op", "co op", "coop", "student", "students", "stage", "stagiaire",
+          "new grad", "new graduate", "information", "systems", "network", "computer", "application",
+          "applications", "bioinformatics", "internships", "étudiant", "étudiante", "graduate",
+          "early career"
+        ]
+      },
+      {
+        "words": [
+          "qa specialist", "qa technician", "qa release", "qa validation", "qa consultant",
+          "qa supervisor", "qa team member", "qa officer", "qa auditor", "qa lab"
+        ],
+        "with": [
+          "shift", "shifts", "days", "nights", "weekend", "batch", "gmp", "food", "pharma",
+          "pharmaceutical", "manufacturing", "production", "plant", "construction", "laboratory"
+        ],
+        "unless": [
+          "engineer", "engineers", "software", "automation", "game", "games", "gaming", "intern",
+          "interns", "internship", "co-op", "co op", "coop", "student", "students", "stage", "stagiaire",
+          "new grad", "new graduate", "app", "apps", "web", "saas", "systems", "support", "tester",
+          "internships", "étudiant", "étudiante", "graduate", "early career"
+        ]
+      },
+      {
+        "words": [
+          "qa/qc"
+        ],
+        "with": [],
+        "unless": [
+          "engineer", "engineers", "software", "automation", "intern", "interns", "internship", "co-op",
+          "co op", "coop", "student", "students", "stage", "stagiaire", "new grad", "new graduate", "app",
+          "apps", "web", "saas", "systems", "support", "tester", "internships", "étudiant", "étudiante",
+          "graduate", "early career"
+        ]
+      },
+      {
+        "words": [
+          "qa/ehs", "qa inspector", "qa inspection", "qa laboratory", "qa investigation", "qa complaints",
+          "qa supplier", "cnc programmer", "cnc programming", "nc programmer", "cmm programmer",
+          "lathe programmer", "mill programmer", "operator programmer", "aquatics programmer",
+          "event programming", "news programming", "music programming", "civil infrastructure",
+          "civil & infrastructure", "water infrastructure", "rail infrastructure",
+          "transportation infrastructure", "transportation & infrastructure", "municipal infrastructure",
+          "utilities infrastructure", "energy infrastructure", "energy & infrastructure",
+          "power & infrastructure", "metering infrastructure", "facilities infrastructure",
+          "infrastructure investments", "infrastructure private equity", "st cloud", "st. cloud",
+          "saint cloud", "red cloud", "fiber web", "web cut"
+        ],
+        "with": [],
+        "unless": []
+      }
+    ],
+    "Data": [
+      {
+        "words": [
+          "data center", "data centers", "data centre", "data centres"
+        ],
+        "with": [
+          "hvac", "chiller", "cooling", "electrician", "electricians", "electrical", "mechanical", "mech",
+          "construction", "facilities", "facility", "commissioning", "power", "ehs", "estimator",
+          "building automation"
+        ],
+        "unless": [
+          "center of excellence", "centre of excellence", "software", "network", "networks", "networking",
+          "reliability", "data center automation", "it", "developer", "developers"
+        ]
+      },
+      {
+        "words": [
+          "data center", "data centers", "data centre", "data centres"
+        ],
+        "with": [],
+        "unless": [
+          "center of excellence", "centre of excellence", "software", "network", "networks", "networking",
+          "reliability", "data center automation", "engineer", "engineers", "engineering", "it",
+          "administrator", "systems", "technologies", "dcim", "infrastructure", "intern", "interns",
+          "internship", "co-op", "co op", "coop", "student", "students", "stage", "stagiaire", "new grad",
+          "new graduate", "developer", "developers", "développeur", "développeuse", "architect", "linux",
+          "server", "servers", "hardware", "gpu", "apprentice", "internships", "étudiant", "étudiante",
+          "graduate", "early career"
+        ]
+      },
+      {
+        "words": [
+          "data entry", "data collector", "data collectors"
+        ],
+        "with": [],
+        "unless": [
+          "analyst", "analysts", "engineer", "engineers"
+        ]
+      },
+      {
+        "words": [
+          "bi-lingual", "bi-weekly", "bi-monthly", "gl & bi", "gl, bi"
+        ],
+        "with": [],
+        "unless": []
+      }
+    ]
+  },
+  "other_jobs": {
+    "roles": ["Software", "Data", "Machine learning", "Security"],
+    "words": [
+      "account executive", "account executives", "counsel", "attorney", "lawyer", "recruiter",
+      "recruiters", "talent acquisition partner"
+    ],
+    "unless": [
+      "engineer", "engineers", "developer", "developers", "sde", "swe", "scientist", "scientists",
+      "analyst", "analysts", "software development", "data science", "software engineering manager",
+      "intern", "interns", "internship", "co-op", "co op", "coop", "student", "students", "new grad",
+      "new graduate", "apprentice", "fellow", "office of general counsel",
+      "office of the general counsel", "internships", "researcher", "researchers", "architect",
+      "architects", "programmer", "programmers", "machine learning engineering", "machine learning lead",
+      "data engineering", "product manager", "product managers", "recruiter product",
+      "recruiter products", "recruiter tools", "recruiter search", "recruiter platform",
+      "office of chief counsel", "office of the chief counsel"
+    ]
+  }
+}

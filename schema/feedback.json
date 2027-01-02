@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/feedback.json",
+  "title": "Feedback",
+  "description": "What a person sends: why a posting wasn't for them, what's wrong with one, or a line about anything else. The app version and the last run are added by the app as it's stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "screen"],
+  "properties": {
+    "kind": {
+      "description": "not_interested: why he marked a posting so; posting: what's wrong with one; the rest are about anything else.",
+      "enum": ["not_interested", "posting", "broken", "slow", "wrong", "missed", "idea"]
+    },
+    "posting_id": { "$ref": "defs.json#/$defs/posting_id" },
+    "reason": {
+      "description": "The reason picked, such as Place or Broken link.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "text": {
+      "description": "What he typed: Other's line, what happened, or the link to a job it missed.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "screen": {
+      "description": "The path of the screen it was sent from.",
+      "type": "string",
+      "pattern": "^/",
+      "maxLength": 200
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "enum": ["not_interested", "posting"] } },
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["posting_id"],
+        "anyOf": [{ "required": ["reason"] }, { "required": ["text"] }]
+      },
+      "else": {
+        "required": ["text"],
+        "not": { "anyOf": [{ "required": ["posting_id"] }, { "required": ["reason"] }] }
+      }
+    }
+  ]
+}

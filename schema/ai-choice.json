@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/ai-choice.json",
+  "title": "AiChoice",
+  "description": "The model and effort resumes are made with (PATCH /api/claude, Settings → AI), from those the connected provider offers. A null effort leaves it to the model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model",
+    "effort"
+  ],
+  "properties": {
+    "model": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_./:@-]{1,200}$"
+    },
+    "effort": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        null
+      ]
+    }
+  }
+}

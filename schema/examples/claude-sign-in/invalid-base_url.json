@@ -1,0 +1,5 @@
+{
+  "kind": "openai",
+  "token": "sk-EXAMPLEexampleEXAMPLE1234",
+  "base_url": "http://localhost:11434/v1"
+}

@@ -1,0 +1,51 @@
+{
+  "description": "Titles and the job types they are, which the engine (rules/judge.py) and the list's Type filter (app/src/shared/filters.ts) both read the same.",
+  "titles": {
+    "Project Manager": [
+      "Full-time"
+    ],
+    "Temperature Controls Engineer": [
+      "Full-time"
+    ],
+    "Internal Tools Engineer": [
+      "Full-time"
+    ],
+    "Senior Product Owner, Open Banking (12-Month Contract) - Toronto": [
+      "Contract"
+    ],
+    "Project Manager I - (Temporary Full-Time) MH Seniors Services": [
+      "Contract"
+    ],
+    "Senior Project Manager (Fixed-Term)": [
+      "Contract"
+    ],
+    "Machine Learning Operations Contractor": [
+      "Contract"
+    ],
+    "Construction Contract Administrator": [
+      "Full-time"
+    ],
+    "Contract Specialist I": [
+      "Full-time"
+    ],
+    "Contract Administrator (Temporary)": [
+      "Contract"
+    ],
+    "Part-Time Web Designer": [
+      "Part-time"
+    ],
+    "Bilingual Data Entry Specialist - 6 month contract - Part time": [
+      "Contract",
+      "Part-time"
+    ],
+    "Software Engineer Intern": [
+      "Internship"
+    ],
+    "AI Engineer Co-op": [
+      "Internship"
+    ],
+    "Product Intern (6 month contract)": [
+      "Internship"
+    ]
+  }
+}

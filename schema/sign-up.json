@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/sign-up.json",
+  "title": "SignUp",
+  "description": "A new account made from the signed-out page, without an invite (POST /api/account/sign-up).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "email",
+    "password",
+    "turnstile"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "\\S"
+    },
+    "email": {
+      "$ref": "defs.json#/$defs/email"
+    },
+    "password": {
+      "$ref": "defs.json#/$defs/new_password"
+    },
+    "turnstile": {
+      "$ref": "defs.json#/$defs/turnstile"
+    }
+  }
+}

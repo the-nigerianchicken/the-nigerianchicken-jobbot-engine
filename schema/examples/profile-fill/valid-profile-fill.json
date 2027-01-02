@@ -1,0 +1,38 @@
+{
+  "about": {
+    "name": "Pat Example",
+    "headline": "",
+    "email": "pat@example.com",
+    "phone": "555-010-0199",
+    "location": "Springfield, ZZ",
+    "linkedin": "",
+    "github": "",
+    "website": "",
+    "availability": "",
+    "summary": "",
+    "other_links": []
+  },
+  "education": [
+    {
+      "id": "f_1",
+      "school": "Example University",
+      "degree": "Bachelor of Science",
+      "field": "Computer Science",
+      "minor": "",
+      "location": "",
+      "start": "2023-09",
+      "end": "2027-05",
+      "gpa": "",
+      "honors": "",
+      "coursework": ["Algorithms"],
+      "notes": ""
+    }
+  ],
+  "held": {
+    "names": ["Pat Example"],
+    "contact": ["pat@example.com | 555-010-0199 | Springfield, ZZ"],
+    "education": ["Example University"],
+    "exact": ["Example University", "Springfield, ZZ"]
+  },
+  "text": "# EXPERIENCE\nDeveloper Intern\tMay 2025 - Aug 2025\nExample Labs\n- Built a tool in Python"
+}

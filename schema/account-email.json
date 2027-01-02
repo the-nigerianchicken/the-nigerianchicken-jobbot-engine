@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/account-email.json",
+  "title": "AccountEmail",
+  "description": "An email the owner invites (POST /api/people/invites), or one that forgot its password (POST /api/account/forgot).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["email"],
+  "properties": {
+    "email": { "$ref": "defs.json#/$defs/email" }
+  }
+}

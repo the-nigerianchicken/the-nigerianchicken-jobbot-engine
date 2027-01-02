@@ -1,0 +1,43 @@
+name: engine
+
+# One run of the engine, on the branch of the instance it serves (staging or production). Publishing to staging
+# starts the search a release waits for, on the very commit published, and staging runs nothing else unless
+# someone queues a job there (the private repo's decision record 0023). Where the app runs the engine here on a
+# timer, it starts it too: GitHub's own schedule drifts too far. Its state lives in the app, and its log too:
+# this page is public, so it shows only how the run went (run.sh).
+# Published from the private repo's infra/actions/engine.yml by tools/publish_engine.py.
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+# One run per instance at a time; one more waits, and any start after that is the same run. A release's search
+# doesn't stand in that line, or a job queued on staging could take its place and stop the release.
+concurrency:
+  group: engine-${{ github.ref_name }}${{ github.event_name == 'push' && '-release' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: engine/uv.lock
+      - name: Install the engine
+        run: uv sync --project engine --frozen --no-dev --quiet
+      - name: Run
+        env:
+          # Each branch's own secret, or nothing: never the other instance's (run.sh then doesn't run).
+          JOBBOT_API_URL: ${{ github.ref_name == 'staging' && secrets.STAGING_API_URL || github.ref_name == 'production' && secrets.PRODUCTION_API_URL || '' }}
+          JOBBOT_ENGINE_TOKEN: ${{ github.ref_name == 'staging' && secrets.STAGING_ENGINE_TOKEN || github.ref_name == 'production' && secrets.PRODUCTION_ENGINE_TOKEN || '' }}
+          JOBBOT_STATE_DIR: ${{ runner.temp }}/state
+        run: bash run.sh

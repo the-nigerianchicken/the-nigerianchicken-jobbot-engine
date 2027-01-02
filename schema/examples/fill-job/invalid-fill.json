@@ -1,0 +1,17 @@
+{
+  "fill": {
+    "id": "7d9f3c52-1b7e-4a53-9f0e-2f1f6f0f3a11",
+    "text": null,
+    "held": {
+      "names": ["Pat Example"],
+      "contact": ["pat@example.com | 555-010-0199 | Springfield, ZZ"],
+      "education": ["Example University"],
+      "exact": ["Example University", "Springfield, ZZ"]
+    },
+    "ai": {
+      "kind": "anthropic",
+      "key": "sk-ant-api03-EXAMPLEexample",
+      "model": "claude-sonnet-5"
+    }
+  }
+}
