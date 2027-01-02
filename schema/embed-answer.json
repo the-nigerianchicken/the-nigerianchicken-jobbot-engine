@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/embed-answer.json",
+  "title": "EmbedAnswer",
+  "description": "One meaning vector for each text asked for, in the same order, each of unit length.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vectors"],
+  "properties": {
+    "vectors": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "array",
+        "minItems": 1024,
+        "maxItems": 1024,
+        "items": { "type": "number" }
+      }
+    }
+  }
+}

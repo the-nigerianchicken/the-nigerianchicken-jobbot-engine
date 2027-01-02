@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/feedback-handled.json",
+  "title": "FeedbackHandled",
+  "description": "The owner marks a piece of feedback handled, with the version that fixed it; without one, the version running now.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fixed_in": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/posting-description.json",
+  "title": "PostingDescription",
+  "description": "A posting's description as a person pasted it (PUT /api/postings/{id}/description), kept as theirs alone. Empty takes it back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "maxLength": 20000
+    }
+  }
+}

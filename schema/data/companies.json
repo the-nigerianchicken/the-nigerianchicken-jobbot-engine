@@ -1,0 +1,24 @@
+{
+  "$id": "https://jobbot.invalid/schema/data/companies.json",
+  "title": "Companies to follow",
+  "description": "The companies first-run setup suggests following for each role of schema/data/rules.json, each with a board jobbot reads. Apart from rules.json so the first page load doesn't carry them. Read by the app (src/shared/companies.ts).",
+  "companies": {
+    "Software": ["Palantir", "Autodesk", "Nvidia", "Microsoft", "Waymo", "Lyft"],
+    "Data": ["Google", "Booz Allen", "Procter & Gamble", "Vanguard", "Lyft", "CIBC"],
+    "Machine learning": ["Waymo", "Nvidia", "Intel", "Apple", "Pinterest", "Autodesk"],
+    "Security": ["Booz Allen", "Vanguard", "Microsoft", "Mastercard", "Google", "GuidePoint Security"],
+    "Hardware": ["Astera Labs", "Hewlett Packard Enterprise", "Intel", "Apple", "Nvidia", "RTX"],
+    "Electrical": ["Marvell", "RTX", "Hitachi Energy", "Astera Labs", "Schweitzer Engineering Laboratories", "Anduril"],
+    "Mechanical and manufacturing": ["Allegion", "KLA", "Applied Materials", "RTX", "The Toro Company", "Sierra Nevada Corporation"],
+    "Product": ["Autodesk", "Mastercard", "Databricks", "Rockwell Automation", "Workday", "Epic Games"],
+    "Project and program": ["Sierra Nevada Corporation", "Google", "Apple", "Vertex Pharmaceuticals", "GlobalFoundries", "Applied Materials"],
+    "Business analysis": ["RBC", "LSEG", "McKesson", "TD", "Cboe", "Robinhood"],
+    "Design": ["Google", "Apple", "Epic Games", "Autodesk", "Adobe", "Pinterest"],
+    "Finance": ["Jump Trading", "Optiver", "Point72", "IMC", "MUFG"],
+    "Marketing": ["Procter & Gamble", "GE Vernova", "GlobalFoundries", "McKesson", "Google", "Salesforce"],
+    "Sales": ["Salesforce", "ABB", "Intel", "Adobe", "Procter & Gamble", "Itron"],
+    "Operations": ["Bristol Myers Squibb", "Mastercard", "ABB", "Rockwell Automation", "Applied Materials", "Salesforce"],
+    "People": ["TIAA", "Itron", "Merck", "Vertex Pharmaceuticals", "BorgWarner", "Coinbase"],
+    "Legal": ["MUFG", "Bristol Myers Squibb", "MFS", "Auto-Owners Insurance", "GlobalFoundries", "American Family Insurance Group"]
+  }
+}

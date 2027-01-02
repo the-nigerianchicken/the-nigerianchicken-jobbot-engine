@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/fits.json",
+  "title": "Fits",
+  "description": "How well postings in one person's New fit what they're looking for, which Best match orders New by. A fit is in standard deviations from that person's average: 0 is a typical job, 1 a strong fit, -1 a weak one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "fits"],
+  "properties": {
+    "user_id": { "$ref": "defs.json#/$defs/user_id" },
+    "fits": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["posting_id", "fit"],
+        "properties": {
+          "posting_id": { "$ref": "defs.json#/$defs/posting_id" },
+          "fit": { "type": "number", "minimum": -3, "maximum": 3 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "description": "Whether a source is the followed company's own board: the app (shared/same-company.ts) and the engine (names.py) must agree.",
+  "cases": [
+    {
+      "follow": "Acme",
+      "id": "greenhouse:acme",
+      "company": "Acme",
+      "own": true
+    },
+    {
+      "follow": "Acme",
+      "id": "greenhouse:acme-hiring",
+      "company": "Acme.com Services LLC",
+      "own": true
+    },
+    {
+      "follow": "Acme",
+      "id": "greenhouse:acmelabs",
+      "company": "Acme Labs",
+      "own": true
+    },
+    {
+      "follow": "Acme AI",
+      "id": "greenhouse:acme-jobs",
+      "company": "Acme, Inc.",
+      "own": true
+    },
+    {
+      "follow": "Acme",
+      "id": "greenhouse:acmerobotics",
+      "company": "Acme Robotics",
+      "own": false
+    },
+    {
+      "follow": "Acme",
+      "id": "workday:acme|wd3.myworkdayjobs.com|Jobs",
+      "company": "Acme Financial",
+      "own": true
+    },
+    {
+      "follow": "Acme",
+      "id": "workday:other|wd3.myworkdayjobs.com|Acme",
+      "company": "Other",
+      "own": false
+    },
+    {
+      "follow": "Globex",
+      "id": "ashby:globex",
+      "company": "Initech",
+      "own": true
+    },
+    {
+      "follow": "Jane Street",
+      "id": "greenhouse:janestreet",
+      "company": "Jane Street Capital",
+      "own": true
+    },
+    {
+      "follow": "Jane Street",
+      "id": "greenhouse:js",
+      "company": "JaneStreet",
+      "own": true
+    },
+    {
+      "follow": "Jane Street",
+      "id": "greenhouse:street",
+      "company": "Street",
+      "own": false
+    },
+    {
+      "follow": "TD",
+      "id": "greenhouse:td-co",
+      "company": "TD Labs",
+      "own": false
+    },
+    {
+      "follow": "Co",
+      "id": "greenhouse:labs",
+      "company": "Labs",
+      "own": false
+    },
+    {
+      "follow": "Acme",
+      "id": "github_list:acme",
+      "company": "Acme",
+      "own": false
+    },
+    {
+      "follow": "Acme",
+      "id": "linkedin:jobs",
+      "company": "Acme",
+      "own": false
+    },
+    {
+      "follow": "",
+      "id": "greenhouse:acme",
+      "company": "Acme",
+      "own": false
+    },
+    {
+      "follow": "Binance",
+      "id": "greenhouse:binance",
+      "company": "Binance",
+      "own": true
+    },
+    {
+      "follow": "Binance",
+      "id": "ashby:binance.us",
+      "company": "Binance US",
+      "own": true
+    },
+    {
+      "follow": "IBM",
+      "id": "ibm:ibm",
+      "company": "IBM",
+      "own": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/fill-job.json",
+  "title": "FillJob",
+  "description": "The answer to the engine asking for a resume to read into Your profile (GET /engine/fills/next): the oldest one waiting, or none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fill"],
+  "properties": {
+    "fill": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/fill"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "fill": {
+      "title": "FillWork",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "held", "ai"],
+      "properties": {
+        "id": {
+          "$ref": "defs.json#/$defs/uuid"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 40000
+        },
+        "held": {
+          "$ref": "defs.json#/$defs/fill_held"
+        },
+        "ai": {
+          "description": "The person's own AI, as connected in Settings, AI (resume-job.json).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "key"],
+          "properties": {
+            "kind": {
+              "enum": ["subscription", "anthropic", "openai", "gemini"]
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{8,500}$"
+            },
+            "base_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]{3,300}$"
+            },
+            "model": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_./:@-]{1,200}$"
+            },
+            "effort": {
+              "enum": ["low", "medium", "high", "xhigh", "max"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

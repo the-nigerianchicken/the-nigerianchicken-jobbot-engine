@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/waiting-add.json",
+  "title": "WaitingAdd",
+  "description": "An email left while every place for an account is taken (POST /api/account/waiting).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "email",
+    "turnstile"
+  ],
+  "properties": {
+    "email": {
+      "$ref": "defs.json#/$defs/email"
+    },
+    "turnstile": {
+      "$ref": "defs.json#/$defs/turnstile"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/engine-config.json",
+  "title": "EngineConfig",
+  "description": "What the engine reads at the start of a run (GET /engine/config): everyone's settings, sources and follows, and the shared sources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["users", "sources"],
+  "properties": {
+    "users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["user_id", "settings", "sources", "follows"],
+        "properties": {
+          "user_id": { "$ref": "defs.json#/$defs/user_id" },
+          "settings": { "$ref": "settings.json" },
+          "sources": { "type": "array", "items": { "$ref": "user-source.json" } },
+          "follows": { "type": "array", "items": { "$ref": "follow.json" } },
+          "board_picks": {
+            "description": "The company boards picked for this person from the jobs they had (POST /engine/picks), and when each last had a job the person's rules keep. A refused one is a pick the person removed: it's never added again. Left out: none.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_id", "matched_at", "refused"],
+              "properties": {
+                "source_id": { "$ref": "defs.json#/$defs/source_id" },
+                "matched_at": { "$ref": "defs.json#/$defs/timestamp" },
+                "refused": { "type": "boolean" }
+              }
+            }
+          },
+          "looking_for": {
+            "description": "What the person is looking for, which the app builds from their settings and profile: the roles they chose, their degree and field, and their jobs' titles and skills. Best match compares each posting with it. Left out: nothing to compare with, so New isn't ordered by fit.",
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "source.json" } }
+  }
+}

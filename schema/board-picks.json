@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/board-picks.json",
+  "title": "BoardPicks",
+  "description": "The company boards the engine picks for one person (POST /engine/picks), from the jobs each board had in the past 30 days that the person's rules keep. add: boards to start using, with how many jobs matched. matched: boards picked before that had matching jobs again. drop: boards picked before with no matching job for 60 days, which the person stops using. A board the person removed is never added again, and one they added themselves is never dropped.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "add", "matched", "drop"],
+  "properties": {
+    "user_id": { "$ref": "defs.json#/$defs/user_id" },
+    "add": { "type": "array", "items": { "$ref": "#/$defs/count" }, "maxItems": 100 },
+    "matched": { "type": "array", "items": { "$ref": "#/$defs/count" }, "maxItems": 100 },
+    "drop": { "type": "array", "items": { "$ref": "defs.json#/$defs/source_id" }, "maxItems": 100 }
+  },
+  "$defs": {
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "matches"],
+      "properties": {
+        "source_id": { "$ref": "defs.json#/$defs/source_id" },
+        "matches": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

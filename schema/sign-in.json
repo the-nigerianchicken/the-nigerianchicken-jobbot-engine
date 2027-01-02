@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jobbot.invalid/schema/sign-in.json",
+  "title": "SignIn",
+  "description": "Signing in: an account's email and password or, for an account that has no password yet, the passcode it had before accounts.",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [
+    { "required": ["passcode"] },
+    { "required": ["email", "password"] }
+  ],
+  "properties": {
+    "passcode": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "email": { "$ref": "defs.json#/$defs/email" },
+    "password": { "type": "string", "minLength": 1, "maxLength": 200 }
+  }
+}
